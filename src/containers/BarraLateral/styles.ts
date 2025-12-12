@@ -2,7 +2,7 @@ import styled from 'styled-components'
 
 export const Aside = styled.aside`
   padding: 16px;
-  background-color: #eee;
+  background-color: #cadcebff;
   height: 100vh;
 `
 
@@ -19,6 +19,20 @@ export const Campo = styled.input`
   border-radius: 8px;
   font-weight: bold;
   color: #666666;
-  border-color: #666666;
+  border-color: #bad5e9ff;
   width: 100%;
+  margin-top: 32px;
+`
+
+export const Botao = styled.button`
+  background-color: #2f3640;
+  font-weight: bold;
+  font-size: 12px;
+  color: #fff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 8px;
+  cursor: pointer;
+  margin-top: 24px;
 `

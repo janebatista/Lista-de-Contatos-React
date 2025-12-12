@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
 
 import Contato from '../../components/Contato'
-import { Container, Resultado } from './styles'
+import { Container, Resultado, Titulo } from './styles'
 
 import { RootReducer } from '../../store'
 
@@ -48,7 +48,7 @@ const ListaDeContatos = () => {
 
   return (
     <Container>
-      <h1>Meus Contatos</h1>
+      <Titulo>Lista de Contatos</Titulo>
       <Resultado>{mensagem}</Resultado>
       <ul>
         {contatos.map((c) => (

@@ -10,16 +10,16 @@ const initialState: ContatosState = {
     {
       id: 1,
       prioridade: enums.Prioridade.FAVORITO,
-      nome: 'João Batista',
-      email: 'joaobatista@gmail.com',
+      nome: 'Ana Almeida',
+      email: 'anaalencar@email.com',
       fone: '53988776655'
     },
     {
       id: 2,
       prioridade: enums.Prioridade.NORMAL,
-      nome: 'Lia Laura',
-      email: 'lialaura@gmail.com',
-      fone: '53988776666'
+      nome: 'Bruno Batista',
+      email: 'brunobatista@email.com',
+      fone: '53944332211'
     }
   ]
 }
@@ -41,9 +41,27 @@ const contatosSlice = createSlice({
       if (indexDoContato >= 0) {
         state.itens[indexDoContato] = action.payload
       }
+    },
+    cadastrar: (state, action: PayloadAction<Omit<Contato, 'id'>>) => {
+      const contatoJaExiste = state.itens.find(
+        (contato) =>
+          contato.nome.toLowerCase() === action.payload.nome.toLowerCase()
+      )
+
+      if (contatoJaExiste) {
+        alert('Já existe um contato com esse nome')
+      } else {
+        const ultimoContato = state.itens[state.itens.length - 1]
+
+        const contatoNovo = {
+          ...action.payload,
+          id: ultimoContato ? ultimoContato.id + 1 : 1
+        }
+        state.itens.push(contatoNovo)
+      }
     }
   }
 })
 
-export const { remover, editar } = contatosSlice.actions
+export const { remover, editar, cadastrar } = contatosSlice.actions
 export default contatosSlice.reducer

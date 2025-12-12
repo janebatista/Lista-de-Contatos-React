@@ -28,6 +28,7 @@ export const Card = styled.div`
   display: flex;
   display: block;
 `
+
 export const Div = styled.div`
   display: flex;
   justify-content: center;
@@ -47,8 +48,21 @@ export const Tag = styled.span<TagProps>`
 
 export const Dados = styled.label`
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 600;
   margin-bottom: 16px;
+  color: #494949ff;
+
+  input {
+    color: #1d1d1dff;
+    font-size: 18px;
+    margin-left: 4px;
+    border: none;
+    outline: none;
+    width: 300px;
+
+    &:focus {
+      border-bottom: 2px solid ${variaveis.amarelo};
+  }
 `
 
 export const Descricao = styled.p`
